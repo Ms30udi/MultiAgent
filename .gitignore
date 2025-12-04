@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Environment Variables (IMPORTANT - protects API keys)
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.txt
+!requirements.txt
+!README*.txt
+
+# Archives
+*.zip
+*.tar.gz
+
+# Old/unused databases
+chroma_db/
+embeddings/
+
+# Test outputs
+result*.txt
+output.txt
+query_results.txt
+inspect_result*.txt
+ingest_log*.txt
+embeddings_with_metadata.txt
+
+# PDFs (optional - uncomment if you don't want to push PDFs)
+# *.pdf
