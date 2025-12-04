@@ -2,39 +2,61 @@
 
 **ARCA** (Agent de Conformité Réglementaire Agile) is a multi-agent system for regulatory compliance analysis using CrewAI, LangChain, and Gemini LLM.
 
+## 📋 Agents
+
+### Agent 1: Policy Researcher
+- **Role:** Policy Researcher
+- **Task:** Analyze new regulations and search for relevant internal policies
+- **LLM:** Gemini 1.5 Flash (fast, efficient)
+- **Output:** Key points + top 5 relevant policies
+- **Guide:** [AGENT_1_GUIDE.md](arca_system/HOW_TO_TEST_AGENT_1.md)
+
+### Agent 2: Compliance Auditor ✅ NEW
+- **Role:** Senior Compliance Auditor
+- **Task:** Compare regulations against policies, identify conflicts
+- **LLM:** Gemini 1.5 Pro (advanced reasoning)
+- **Output:** Structured audit report with conflict severity assessment
+- **Guide:** [AGENT_2_GUIDE.md](arca_system/AGENT_2_GUIDE.md)
+
 ## 🏗️ Project Structure
 
 ```
 .
-├── arca_system/           # Agent code
-│   ├── agents/           # Agent definitions
-│   ├── tools/            # Custom tools (Vector DB search)
-│   ├── test_regulations/ # Sample test data
-│   └── requirements.txt  # Python dependencies
+├── arca_system/                    # Agent code
+│   ├── agents/
+│   │   ├── policy_researcher.py   # Agent 1 ✅
+│   │   ├── compliance_auditor.py  # Agent 2 ✅
+│   │
+│   ├── tools/
+│   │   ├── vector_db_tool.py      # Vector DB search
+│   │
+│   ├── test_agent_1.py            # Agent 1 tests
+│   ├── test_agent_2.py            # Agent 2 tests ✅
+│   ├── test_integration.py        # Full workflow test ✅
+│   ├── test_data_retention.py     # Real-world test
+│   │
+│   ├── AGENT_2_GUIDE.md           # Agent 2 documentation ✅
+│   ├── HOW_TO_TEST_AGENT_1.md     # Agent 1 guide
+│   ├── requirements.txt            # Dependencies
+│   ├── .env.template              # Environment setup
+│   └── .env                       # Your API key (create this)
 │
-└── policies_vff/         # Vector database (ChromaDB)
-    ├── chroma.sqlite3    # Database file
-    ├── e93ddd63-.../     # Vector embeddings
-    └── *.md              # Documentation
+└── policies_vff/                   # Vector database (ChromaDB)
+    ├── chroma.sqlite3
+    ├── e93ddd63--.../             # Embeddings
+    └── *.md
 ```
 
 ## 🚀 Quick Start
 
-### 1. Clone the Repository
-
-```bash
-git clone <your-repo-url>
-cd corpus_pdf
-```
-
-### 2. Install Dependencies
+### 1. Install Dependencies
 
 ```bash
 cd arca_system
 pip install -r requirements.txt
 ```
 
-### 3. Set Up API Key
+### 2. Set Up API Key
 
 Create a `.env` file in `arca_system/`:
 
@@ -69,26 +91,74 @@ python test_agent_1.py
 - **Chunks**: ~56 chunks with metadata
 - **Embedding Model**: `sentence-transformers/all-MiniLM-L6-v2`
 
-## 🧪 Testing in Antigravity
+## 🧪 Testing
 
-Your coworkers can clone this repo and test in Antigravity:
+### Test Agent 1 (Policy Researcher)
 
-1. Open Antigravity
-2. Clone this repository
-3. Follow the Quick Start steps above
-4. Run `test_agent_1.py`
+```bash
+cd arca_system
+python test_agent_1.py
+```
+
+### Test Agent 2 (Compliance Auditor) ✅
+
+```bash
+cd arca_system
+python test_agent_2.py
+```
+
+This comprehensive test suite includes:
+- Agent creation with default and custom configs
+- Task creation and validation
+- Crew execution
+- Output parsing
+- Utility functions
+- Error handling scenarios
+
+### Complete Integration Test ✅
+
+```bash
+cd arca_system
+python test_integration.py
+```
+
+Runs the complete multi-agent workflow:
+1. **Phase 1:** Agent 1 analyzes new regulation
+2. **Phase 2:** Agent 2 performs compliance audit
+3. **Phase 3:** Generates final compliance report
+
+### Real-World Data Retention Test
+
+```bash
+python test_data_retention.py
+```
+
+## 📚 Components
+
+### Vector Database (`policies_vff`)
+- **Type**: ChromaDB
+- **Content**: Company policy documents
+- **Chunks**: Policy text split into searchable sections
+- **Embedding Model**: `sentence-transformers/all-MiniLM-L6-v2`
+
+### Tools
+- **Vector DB Search Tool**: Used by Agent 1 to find relevant policies
 
 ## 📖 Documentation
 
-- `arca_system/HOW_TO_TEST_AGENT_1.md` - Detailed testing guide
-- `policies_vff/README.md` - Vector database documentation
-- `policies_vff/ARCA_QUICK_START.md` - Integration guide
+| File | Purpose |
+|------|---------|
+| `AGENT_2_GUIDE.md` | Complete guide for Agent 2 (Compliance Auditor) |
+| `HOW_TO_TEST_AGENT_1.md` | Testing and troubleshooting for Agent 1 |
+| `policies_vff/README.md` | Vector database documentation |
+| `policies_vff/ARCA_QUICK_START.md` | Integration guide |
 
 ## 🔧 Requirements
 
 - Python 3.10+
 - Gemini API key (free tier available)
 - ~500MB disk space (for embeddings model)
+- Internet connection (for API calls)
 
 ## 📦 Dependencies
 

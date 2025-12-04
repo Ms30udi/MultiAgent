@@ -5,9 +5,11 @@ This tool allows the Policy Researcher agent to search the policies_vff vector d
 
 import os
 import sys
-from typing import List, Dict, Optional
-from langchain.tools import BaseTool
-from pydantic import Field
+from typing import List, Dict, Optional, Any
+from crewai.tools import tool
+import logging
+
+logger = logging.getLogger(__name__)
 
 # Add parent directory to path to import arca_db_interface
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..', 'policies_vff'))
@@ -21,27 +23,15 @@ except ImportError:
     ARCADatabase = None
 
 
-class VectorDBSearchTool(BaseTool):
+class VectorDBSearchTool:
     """
     Custom tool for searching the policy vector database.
     Only Agent 1 (Policy Researcher) should use this tool.
+    
+    This class provides the database interface and search functionality.
     """
     
-    name: str = "vector_db_search"
-    description: str = """
-    Search the company's internal policy database for relevant policies.
-    
-    Input: A regulation text or compliance question (string)
-    Output: Top 5 most relevant internal policies with their content and metadata
-    
-    Use this tool when you need to find company policies related to a new regulation.
-    The tool returns policies ranked by relevance with their source documents.
-    """
-    
-    db_path: str = Field(default="../policies_vff")
-    db: Optional[object] = Field(default=None, exclude=True)
-    
-    def __init__(self, db_path: str = None, **kwargs):
+    def __init__(self, db_path: str = None):
         """Initialize the vector DB search tool."""
         if db_path is None:
             # Default path relative to this file
@@ -49,7 +39,18 @@ class VectorDBSearchTool(BaseTool):
             db_path = os.path.join(current_dir, '..', '..', 'policies_vff')
             db_path = os.path.normpath(db_path)
         
-        super().__init__(db_path=db_path, **kwargs)
+        self.db_path = db_path
+        self.db = None
+        self.name = "vector_db_search"
+        self.description = """
+        Search the company's internal policy database for relevant policies.
+        
+        Input: A regulation text or compliance question (string)
+        Output: Top 5 most relevant internal policies with their content and metadata
+        
+        Use this tool when you need to find company policies related to a new regulation.
+        The tool returns policies ranked by relevance with their source documents.
+        """
         
         # Initialize database
         self._initialize_db()
