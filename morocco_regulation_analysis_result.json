@@ -1,0 +1,23 @@
+﻿{
+    "regulation_id":  "c521128d58a25ae2e4c2b9b125a0f707f94736b7e5dcdb7530e5582e8b4e581c",
+    "date_processed":  "2025-12-05",
+    "total_risks_flagged":  2,
+    "risks":  [
+                  {
+                      "policy_id":  "b8398fcecbf5f528daaf05573be4f2ba2b24f3239799b8d5e3a97cdcf6a8872a",
+                      "severity":  "MEDIUM",
+                      "divergence_summary":  "Data Availability Delay",
+                      "conflicting_policy_excerpt":  "Client data must be available immediately after processing",
+                      "new_rule_excerpt":  "Data of the clients appears after 36 hours",
+                      "recommendation":  "Clarify data availability requirement: decide between immediate availability vs 36-hour delay and update SLA documentation."
+                  },
+                  {
+                      "policy_id":  "76f073138b7ed1e95c0de2b179615a1fa0745627d6ac73bbee5f476665609f3f",
+                      "severity":  "HIGH",
+                      "divergence_summary":  "No Refund For Digital Product",
+                      "conflicting_policy_excerpt":  "Digital products are eligible for a 14-day refund period",
+                      "new_rule_excerpt":  "No refund for the digital product",
+                      "recommendation":  "Update refund policy to align with the new rule or document legal justification for maintaining refunds."
+                  }
+              ]
+}
