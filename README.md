@@ -2,7 +2,7 @@
 
 **ARCA** (Agent de Conformité Réglementaire Agile) is a multi-agent system for regulatory compliance analysis using CrewAI, LangChain, and Gemini LLM.
 
-## 📋 Agents
+##  Agents
 
 ### Agent 1: Policy Researcher
 - **Role:** Policy Researcher
@@ -18,7 +18,7 @@
 - **Output:** Structured audit report with conflict severity assessment
 - **Guide:** [AGENT_2_GUIDE.md](arca_system/AGENT_2_GUIDE.md)
 
-## 🏗️ Project Structure
+##  Project Structure
 
 ```
 .
@@ -47,7 +47,7 @@
     └── *.md
 ```
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Install Dependencies
 
@@ -77,7 +77,7 @@ Get a free API key from: https://makersuite.google.com/app/apikey
 python test_agent_1.py
 ```
 
-## 📚 Components
+##  Components
 
 ### Agent 1: Policy Researcher
 - **Role**: Searches vector database for relevant policies
@@ -91,7 +91,7 @@ python test_agent_1.py
 - **Chunks**: ~56 chunks with metadata
 - **Embedding Model**: `sentence-transformers/all-MiniLM-L6-v2`
 
-## 🧪 Testing
+##  Testing
 
 ### Test Agent 1 (Policy Researcher)
 
@@ -133,7 +133,7 @@ Runs the complete multi-agent workflow:
 python test_data_retention.py
 ```
 
-## 📚 Components
+##  Components
 
 ### Vector Database (`policies_vff`)
 - **Type**: ChromaDB
@@ -160,7 +160,7 @@ python test_data_retention.py
 - ~500MB disk space (for embeddings model)
 - Internet connection (for API calls)
 
-## 📦 Dependencies
+##  Dependencies
 
 See `arca_system/requirements.txt`:
 - crewai
@@ -170,7 +170,7 @@ See `arca_system/requirements.txt`:
 - chromadb
 - sentence-transformers
 
-## 🎯 Current Status
+##  Current Status
 
 - ✅ Agent 1: Policy Researcher (Complete)
 - ⏭️ Agent 2: Compliance Auditor (Planned)
@@ -180,6 +180,6 @@ See `arca_system/requirements.txt`:
 
 [Add your license here]
 
-## 👥 Contributors
+##  Contributors
 
 [Add contributors here]
