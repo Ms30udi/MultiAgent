@@ -39,17 +39,13 @@ def simulate_agent1_output():
     """Simulate what Agent 1 would output - regulation analysis and policy search results."""
     return """
     REGULATION ANALYSIS:
-    The New Data Protection & Retention Regulation 2025 requires:
-    1. Data retention maximum 24 months
-    2. AES-256 encryption for all personal data
-    3. Breach notification within 24 hours
-    4. Annual encryption key rotation
-    5. Quarterly access reviews
-    
-    POLICY SEARCH RESULTS:
-    Current Company Policy - Data Retention: Retains data for 36 months minimum
-    Current Company Policy - Security: Uses AES-128 encryption with annual key rotation
-    Current Company Policy - Incident Response: Reports breaches within 48 hours
+    Query: New short-form regulation statements provided by user:
+    - Data of the clients appears after 36 hours
+    - No refund for the digital product
+
+    POLICY SEARCH RESULTS (sample company policies found):
+    Current Company Policy - Data Availability: Client data must be available immediately after processing
+    Current Company Policy - Refunds: Digital products are eligible for a 14-day refund period
     """
 
 
@@ -58,65 +54,47 @@ def simulate_agent2_analysis(agent1_output):
     return """
 COMPLIANCE AUDIT ANALYSIS
 
-Analyzing regulation requirements against current policies...
+Analyzing user-provided regulation statements against current policies...
 
 ---
 
 CONFLICT 1
-Severity: HIGH
-Nature: Data Retention Mismatch
-Affected Policy: Data Retention Policy
+Severity: MEDIUM
+Nature: Data Availability Delay
+Affected Policy: Data Availability Policy
 
 New Regulation Requirement:
-"All personal data must be retained for a maximum of 24 months from collection date"
+"Data of the clients appears after 36 hours"
 
 Conflicting Policy Statement:
-"Retains data for 36 months minimum"
+"Client data must be available immediately after processing"
 
 Analysis:
-The current policy mandates a 36-month retention period, which directly violates the new regulation's maximum 24-month requirement. This creates legal liability and non-compliance with mandatory data retention limits.
+The user's statement introduces an expected delay of 36 hours before client data appears. The current policy expects immediate availability which could create operational mismatch and customer-impact risk. This should be clarified as it may affect SLAs and user experience.
 
 ---
 
 CONFLICT 2
-Severity: MEDIUM
-Nature: Encryption Standards Gap
-Affected Policy: Security Standards Policy
-
-New Regulation Requirement:
-"All personal data must be encrypted using AES-256 encryption"
-
-Conflicting Policy Statement:
-"Uses AES-128 encryption with annual key rotation"
-
-Analysis:
-The current security standards specify AES-128 encryption, but the regulation explicitly requires AES-256. This gap in encryption strength needs clarification and likely requires an update to meet the new requirement.
-
----
-
-CONFLICT 3
 Severity: HIGH
-Nature: Breach Notification Timeline Gap
-Affected Policy: Incident Response Policy
+Nature: No Refund For Digital Product
+Affected Policy: Refunds Policy
 
 New Regulation Requirement:
-"Data breach incidents must be reported to authorities within 24 hours of detection"
+"No refund for the digital product"
 
 Conflicting Policy Statement:
-"Reports breaches within 48 hours"
+"Digital products are eligible for a 14-day refund period"
 
 Analysis:
-The current incident response policy allows 48 hours for breach notification, but the new regulation requires notification within 24 hours. This is a significant gap that creates legal risk and must be addressed immediately.
+The user's statement forbids refunds for digital products, which directly contradicts the company's existing 14-day refund policy. This is a legal and customer-experience risk that requires policy update and legal review.
 
 ---
 
 CRITICAL ACTIONS REQUIRED:
-1. Update data retention policy to enforce 24-month maximum
-2. Update security standards policy to mandate AES-256 encryption
-3. Update incident response policy with 24-hour breach notification requirement
-4. Legal review of all policy updates for full compliance
-5. Staff training on new compliance requirements
-    """
+1. Clarify data availability requirement: decide between immediate availability vs 36-hour delay and update SLA documentation.
+2. Update refund policy to align with the new rule or document legal justification for maintaining refunds.
+3. Legal review for consumer protection compliance regarding no-refund provisions for digital goods.
+"""
 
 
 def test_sequential_workflow():
