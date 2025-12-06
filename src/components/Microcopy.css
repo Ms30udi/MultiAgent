@@ -1,0 +1,47 @@
+/**
+ * Microcopy Styles
+ */
+
+.microcopy {
+    position: absolute;
+    bottom: var(--space-8);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+.microcopy-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-8);
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--blur-lg));
+    -webkit-backdrop-filter: blur(var(--blur-lg));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-lg),
+        0 0 40px rgba(0, 217, 255, 0.2);
+}
+
+.microcopy-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--glass-border);
+    border-top-color: var(--color-cyan-glow);
+    border-radius: var(--radius-full);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.microcopy-text {
+    font-size: var(--text-base);
+    color: var(--color-cream);
+    font-weight: var(--font-medium);
+    letter-spacing: 0.05em;
+}
